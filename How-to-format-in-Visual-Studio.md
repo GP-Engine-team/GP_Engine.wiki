@@ -1,0 +1,1 @@
+To Format in visual studio : ctrl + k + d
