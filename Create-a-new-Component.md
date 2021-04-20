@@ -9,6 +9,9 @@ How to create a new Component ?
 7. You can add the property Inspect() if you want the class to be inspected
 8. You can add the property Serialize() if you want the class to be saved and loaded
 
+The default constructor and destructor must not be deleted.
+Components can't be moved, since they have to be fixed in memory.
+
 MyFpsScript.hpp :
 ```cpp
 // includes
