@@ -29,7 +29,7 @@ namespace GPG RFKNamespace()
 
         MyFpsScript_GENERATED
     };
-} // namespace )
+} 
 
 ```
 
