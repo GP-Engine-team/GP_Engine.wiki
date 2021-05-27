@@ -193,11 +193,13 @@ public:
 template <>
 void GPE::save(GPE::XmlSaver& context, const MyThirdPartyClass& data, const GPE::XmlSaver::SaveInfo& info);
 
+template <>
+void GPE::load(GPE::XmlLoader& context, MyThirdPartyClass& data, const GPE::XmlLoader::LoadInfo& info);
 ```
 ```cpp
 // .cpp
 template <>
-void GPE::save(XmlSaver& context, const MyThirdPartyClass& data, const XmlSaver::SaveInfo& info)
+void GPE::save(GPE::XmlSaver& context, const MyThirdPartyClass& data, const GPE::XmlSaver::SaveInfo& info)
 {
     context.push(info);
 
@@ -208,4 +210,16 @@ void GPE::save(XmlSaver& context, const MyThirdPartyClass& data, const XmlSaver:
     context.pop();
 }
 
+template <>
+void load(GPE::XmlLoader& context, GPM::SplitTransform& data, const GPE::XmlLoader::LoadInfo& info)
+{
+    if (context.goToSubChild(info))
+    {
+        GPE::load(context, data.a, XmlLoader::LoadInfo{"a", "int", 0});
+        GPE::load(context, data.b, XmlLoader::LoadInfo{"b", "char", 0});
+        GPE::load(context, data.c, XmlLoader::LoadInfo{"c", "float", 0});
+
+        context.pop();
+    }
+}
 ```
