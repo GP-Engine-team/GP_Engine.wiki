@@ -33,7 +33,66 @@ namespace GPG RFKNamespace()
 		RFKField(Serialize()) 
 		GPE::Function* mySerializedFunctionPtr;
 
-		MyScript_GENERATED()
+		MyScript_GENERATED
+	};
+}
+
+```
+```cpp
+// MyScript.cpp
+
+// Put your includes here
+#include "MyScript.hpp"
+
+// Generated
+#include "Generated/MyScript.rfk.h"
+File_GENERATED
+
+// Put your code here
+
+```
+
+## Serialize a custom struct or class
+
+It is very similar to serializing a script.
+1. Reflect your class or your struct, and its data.
+2. Add the Serialize() to what you want to serialize.
+
+Example : 
+```cpp
+namespace GPG RFKNamespace()
+{
+	struct RFKStruct(Serialize()) MyCustomStruct
+	{
+		MyCustomStruct() = default;
+
+		RFKField(Serialize())
+		int i;
+
+		MyCustomStruct_GENERATED
+	};
+
+	class RFKClass(Serialize()) MyCustomClass
+	{
+		MyCustomClass() = default;
+
+		RFKField(Serialize())
+		int i;
+
+		MyCustomStruct_GENERATED
+	};
+
+	class RFKClass(Serialize()) MyScript : public GPE::BehaviourComponent
+	{
+		// Put your fields and methods here
+
+		RFKField(Serialize()) 
+		MyCustomStruct mySerializedCustomStruct;
+
+		RFKField(Serialize()) 
+		MyCustomClass mySerializedCustomClass;
+
+		MyScript_GENERATED
 	};
 }
 
