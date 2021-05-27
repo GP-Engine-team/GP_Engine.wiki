@@ -3,7 +3,7 @@
 ## Serialize a script
 
 1. Reflect the class and add the Serialize() property to it.
-2. Reflect your field and add the Serialize() property to it.
+2. Reflect the field and add the Serialize() property to it.
 
 Example : 
 ```cpp
